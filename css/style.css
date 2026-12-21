@@ -1,4 +1,4 @@
-/* ============ AIGC 社 · 浅色极简风 ============ */
+/* ============ AIGC CLUB · 浅色极简风 ============ */
 
 :root {
   --bg: #F9F9F9;
@@ -484,7 +484,7 @@ a.card {
   padding: 0 0 24px;
 }
 
-/* ============ 虚拟社员展示区 ============ */
+/* ============ 核心成员展示区 ============ */
 .team { padding: 24px 0 72px; }
 
 .team-list {
@@ -536,7 +536,7 @@ a.card {
   .footer-inner { flex-direction: column; }
 }
 
-/* 社员铭牌 Badge */
+/* 成员铭牌 Badge */
 .member-badge {
   margin-top: 2px;
   padding: 3px 10px;
@@ -549,7 +549,7 @@ a.card {
   letter-spacing: 0.08em;
 }
 
-/* ============ 页脚：社长简介入口 ============ */
+/* ============ 页脚：会长简介入口 ============ */
 .footer-contact {
   display: flex;
   flex-direction: column;
@@ -557,7 +557,7 @@ a.card {
   gap: 14px;
 }
 
-/* ============ 社员简介页 ============ */
+/* ============ 成员简介页 ============ */
 .profile {
   padding: 40px 0 72px;
 }

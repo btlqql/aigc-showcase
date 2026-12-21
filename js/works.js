@@ -9,7 +9,7 @@ window.WORKS = [
     link: "https://github.com/123123213weqw/x-harness-rs/releases/tag/desktop-v0.2.65",
   },
   {
-    title: "AIGC 社团官方展示页",
+    title: "AIGC CLUB 官方展示页",
     description: "采用极简的西装暴徒风格，纯前端原生 HTML/CSS/JS 打造，零依赖、零构建，带来丝滑的交互体验。",
     tags: ["UI设计"],
     year: "2026",
@@ -40,7 +40,7 @@ window.WORKS = [
     description: "致力于打通校园信息的最后一公里。每天早晨为你自动聚合 21 个学院与 35 个部门的通知，让你不再依赖辅导员转发，每天只需读一封专属早报。",
     tags: ["黑客松", "校园服务"],
     year: "2026",
-    author: "AIGC社项目组",
+    author: "AIGC CLUB 项目组",
     cover: "./images/wzu-daily.png",
     link: "https://www.kdocs.cn/l/coHT5KveP1b1",
   },

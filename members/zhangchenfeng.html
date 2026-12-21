@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张陈峰 · AIGC 社社长</title>
+  <meta name="description" content="AIGC 社社长张陈峰的简介与联系方式。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../images/logo-center.png" alt="AIGC Logo">
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../index.html#works">作品</a>
+        <a href="../index.html#about">关于</a>
+        <a href="../index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile">
+    <div class="container">
+      <a class="back-link" href="../index.html#team">← 返回 AIGC 社</a>
+
+      <article class="profile-card">
+        <img class="profile-avatar" src="../images/zhangchenfeng.png" alt="张陈峰 头像">
+        <div class="profile-head">
+          <h1 class="profile-name">张陈峰</h1>
+          <span class="member-badge">社长</span>
+        </div>
+
+        <section class="profile-section">
+          <h2 class="profile-section-title">简介</h2>
+          <p class="profile-bio">
+            AIGC 社社长，社团核心成员。对生成式 AI 与各种新奇想法保持好奇，喜欢动手造物，也欢迎和所有「离经叛道」的朋友交流。
+          </p>
+        </section>
+
+        <section class="profile-section">
+          <h2 class="profile-section-title">联系方式</h2>
+          <div class="wechat-row">
+            <span class="wechat-label">微信号</span>
+            <code class="wechat-id" id="wechat-id">llcyysgm</code>
+            <button class="copy-btn" id="copy-wechat" type="button">复制微信号</button>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="copyright">© <span id="year"></span> AIGC Club · 静态站，无后端</p>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var btn = document.getElementById("copy-wechat");
+      var idEl = document.getElementById("wechat-id");
+      if (!btn || !idEl) return;
+
+      var wechat = idEl.textContent.trim();
+      var timer;
+
+      function done(ok) {
+        btn.textContent = ok ? "已复制 ✓" : "复制失败，请手动复制";
+        btn.classList.toggle("copied", ok);
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = "复制微信号";
+          btn.classList.remove("copied");
+        }, 2000);
+      }
+
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = wechat;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done(ok);
+      }
+
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(wechat).then(function () { done(true); }, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

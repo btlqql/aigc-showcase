@@ -548,3 +548,134 @@ a.card {
   font-weight: 600;
   letter-spacing: 0.08em;
 }
+
+/* ============ 页脚：社长简介入口 ============ */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* ============ 社员简介页 ============ */
+.profile {
+  padding: 40px 0 72px;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--text); }
+
+.profile-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 36px 36px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-soft);
+  border: 2px solid #E5E5E5;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 28px;
+}
+
+.profile-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.profile-head .member-badge { margin-top: 0; }
+
+.profile-section {
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid #E5E5E5;
+  text-align: left;
+}
+
+.profile-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.profile-bio {
+  color: #333333;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.wechat-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wechat-label {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.wechat-id {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--card-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.copy-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #111111;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.copy-btn:hover {
+  background: #000000;
+  transform: translateY(-1px);
+}
+
+.copy-btn.copied {
+  background: #FFFFFF;
+  color: #111111;
+}
+
+@media (max-width: 640px) {
+  .footer-contact { align-items: flex-start; }
+  .profile-card { padding: 32px 22px 28px; }
+}

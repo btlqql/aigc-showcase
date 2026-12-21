@@ -138,5 +138,4 @@
     }, 240);
   });
 
-  try { enterBtn.focus({ preventScroll: true }); } catch (e) {}
 })();

@@ -790,42 +790,65 @@ html.intro-active .intro { display: block; }
 }
 
 .intro-enter {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  gap: 12px;
+  margin-top: 4px;
+  padding: 8px 4px;
+  border: 0;
   background: transparent;
   color: #F9F9F9;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.24em;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease;
 }
+
+.intro-enter::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform: scaleX(0.35);
+  transform-origin: 0 50%;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.intro-enter-zh { font-weight: 700; }
 
 .intro-enter-en {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  opacity: 0.6;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
 }
 
-.intro-enter svg { transition: transform 0.25s ease; }
-
-.intro-enter:hover {
-  background: #F9F9F9;
-  border-color: #F9F9F9;
-  color: #111111;
-  transform: translateY(-2px);
+.intro-enter svg {
+  opacity: 0.8;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.intro-enter:hover svg { transform: translateX(4px); }
+.intro-enter:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.intro-enter:hover .intro-enter-en { opacity: 0.85; }
+
+.intro-enter:hover svg { transform: translateX(5px); }
 
 .intro-enter:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.7);
-  outline-offset: 4px;
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 6px;
+  border-radius: 2px;
 }
 
 .intro-enter:disabled { cursor: default; }

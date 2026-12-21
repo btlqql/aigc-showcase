@@ -1,15 +1,10 @@
-/* ============ 进入界面：神经网络背景 + 点击进入生成动画 ============ */
+/* ============ 进入界面：神经网络背景 + 点击「启幕」大幕左右拉开 ============ */
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains("intro-active")) return;
 
   var intro = document.getElementById("intro");
-  var content = document.getElementById("intro-content");
-  var loading = document.getElementById("intro-loading");
   var enterBtn = document.getElementById("intro-enter");
-  var logEl = document.getElementById("intro-log");
-  var percentEl = document.getElementById("intro-percent");
-  var barEl = document.getElementById("intro-bar-fill");
   var canvas = document.getElementById("intro-canvas");
   if (!intro || !enterBtn || !canvas) return;
 
@@ -81,61 +76,24 @@
   window.addEventListener("resize", resize);
   if (reduced) { draw(); } else { loop(); }
 
-  /* ---------- 点击进入 → 生成进度 → 幕布上下拉开 ---------- */
-  var stages = [
-    { at: 0, text: "初始化潜空间" },
-    { at: 22, text: "采样想法" },
-    { at: 48, text: "渲染作品" },
-    { at: 74, text: "载入社员" },
-    { at: 92, text: "即将进入" }
-  ];
-  var DURATION = 1150;
-  var leaving = false;
+  /* ---------- 点击「启幕」：幕布中缝亮起 → 左右拉开 → 进入主页 ---------- */
+  var opening = false;
+  var OPEN_MS = 1220;
 
-  function finish() {
-    if (leaving) return;
-    leaving = true;
-    intro.classList.add("is-leaving");
+  function open() {
+    if (opening) return;
+    opening = true;
+    enterBtn.disabled = true;
+    root.classList.add("intro-opening");
+    intro.classList.add("is-opening");
     setTimeout(function () {
       root.classList.remove("intro-active");
+      root.classList.remove("intro-opening");
       intro.setAttribute("aria-hidden", "true");
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
-    }, 880);
+    }, OPEN_MS);
   }
 
-  function startProgress() {
-    var start = null;
-    function step(ts) {
-      if (start === null) start = ts;
-      var t = Math.min(1, (ts - start) / DURATION);
-      var eased = 1 - Math.pow(1 - t, 3);
-      var p = Math.round(eased * 100);
-      if (percentEl) percentEl.textContent = String(p);
-      if (barEl) barEl.style.transform = "scaleX(" + eased.toFixed(3) + ")";
-      for (var i = stages.length - 1; i >= 0; i--) {
-        if (p >= stages[i].at) {
-          if (logEl) logEl.textContent = stages[i].text;
-          break;
-        }
-      }
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        setTimeout(finish, 180);
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  enterBtn.addEventListener("click", function () {
-    if (leaving) return;
-    enterBtn.disabled = true;
-    content.classList.add("is-hidden");
-    setTimeout(function () {
-      loading.classList.add("is-visible");
-      startProgress();
-    }, 240);
-  });
-
+  enterBtn.addEventListener("click", open);
 })();

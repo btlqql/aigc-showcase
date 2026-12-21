@@ -6,7 +6,7 @@
   <title>AIGC 社 · 作品展示</title>
   <meta name="description" content="AIGC 社团作品展示站 —— 汇集我们的 AIGC 创作与黑客松参赛作品。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=6">
   <script>
     /* 进入界面：从站内简介页返回、或系统开启「减少动态效果」时跳过 */
     (function () {
@@ -18,8 +18,9 @@
 </head>
 <body>
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="进入 AIGC 社">
-    <div class="intro-curtain intro-curtain-top" aria-hidden="true"></div>
-    <div class="intro-curtain intro-curtain-bottom" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain-left" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain-right" aria-hidden="true"></div>
+    <div class="intro-seam" aria-hidden="true"></div>
     <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
     <div class="intro-watermark" aria-hidden="true">AIGC CLUB</div>
 
@@ -33,12 +34,6 @@
         <span class="intro-enter-en">CURTAIN UP</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
       </button>
-    </div>
-
-    <div class="intro-loading" id="intro-loading" aria-live="polite">
-      <p class="intro-status"><span id="intro-log">初始化潜空间</span><span class="intro-dots">…</span></p>
-      <div class="intro-bar" aria-hidden="true"><i id="intro-bar-fill"></i></div>
-      <p class="intro-percent"><span id="intro-percent">0</span>%</p>
     </div>
   </div>
 
@@ -144,8 +139,8 @@
     <p class="copyright">© <span id="year"></span> AIGC Club · 静态站，无后端</p>
   </footer>
 
-  <script src="./js/works.js"></script>
-  <script src="./js/main.js"></script>
-  <script src="./js/intro.js"></script>
+  <script src="./js/works.js?v=6"></script>
+  <script src="./js/main.js?v=6"></script>
+  <script src="./js/intro.js?v=6"></script>
 </body>
 </html>
